@@ -1,6 +1,6 @@
 # PCB Design Projects
 
-A collection of four Altium Designer PCB projects. Each project folder contains its own overview, architecture notes, board images, design files, workflow summary, and saved DRC result.
+An expanding collection of Altium Designer PCB projects. It currently includes four projects, with room to add more under `projects/` over time. Each project folder contains its own overview, architecture notes, board images, design files, workflow summary, and saved DRC result.
 
 ## Projects
 
@@ -15,10 +15,13 @@ A collection of four Altium Designer PCB projects. Each project folder contains 
 PCB_Design_Project/
 ├── README.md
 └── projects/
-    ├── ESP32_DEVKIT/
-    ├── Humidity_Measurement_HS1101/
-    ├── STM32F103C8T6_Blue_Pill/
-    └── STM32F103RBT6/
+    ├── <project-name>/
+    │   ├── README.md
+    │   ├── images/
+    │   └── Altium/
+    └── ... additional projects
 ```
 
-See each project README for its detailed structure and images. Editable Altium documents are provided alongside exported PDFs and the available DRC reports.
+The repository currently contains the four projects listed above. Add future designs as a new subfolder under `projects/`, with their own README, images, and Altium documents.
+
+See each project README for its detailed structure, images, and saved DRC result. Editable Altium documents are provided alongside exported PDFs.
