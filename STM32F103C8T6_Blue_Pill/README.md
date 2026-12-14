@@ -27,13 +27,16 @@ STM32 GPIO ──► P3 / P4 headers    PC13 ──► user LED
 
 ## 3. Board View
 
-**3D render — top**
-
-![Top 3D board render](images/board-3d-top.png)
-
-**3D render — bottom**
-
-![Bottom 3D board render](images/board-3d-bottom.png)
+<table>
+  <tr>
+    <th width="50%">3D render — top</th>
+    <th width="50%">3D render — bottom</th>
+  </tr>
+  <tr>
+    <td><img src="images/board-3d-top.png" alt="Top 3D board render" width="100%"></td>
+    <td><img src="images/board-3d-bottom.png" alt="Bottom 3D board render" width="100%"></td>
+  </tr>
+</table>
 
 ## 4. Schematic
 
@@ -43,13 +46,16 @@ The editable Altium schematic and an exported PDF are in `Altium/PCB_Project/`.
 
 ## 5. PCB Layout
 
-**Top layer**
-
-![PCB top layer](images/pcb-top.png)
-
-**Bottom layer**
-
-![PCB bottom layer](images/pcb-bottom.png)
+<table>
+  <tr>
+    <th width="50%">Top layer</th>
+    <th width="50%">Bottom layer</th>
+  </tr>
+  <tr>
+    <td><img src="images/pcb-top.png" alt="PCB top layer" width="100%"></td>
+    <td><img src="images/pcb-bottom.png" alt="PCB bottom layer" width="100%"></td>
+  </tr>
+</table>
 
 ## 6. Design Workflow
 
