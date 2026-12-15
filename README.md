@@ -8,6 +8,7 @@ An expanding collection of Altium Designer PCB projects. Each project folder con
 - [HS1101 Humidity Measurement](Humidity_Measurement_HS1101/) — HS1101/NE555 humidity measurement circuit with PIC16F877A and 16x2 LCD.
 - [STM32F103C8T6 Blue Pill](STM32F103C8T6_Blue_Pill/) — STM32F103C8T6 board with USB, SWD, boot selection, and expansion headers.
 - [STM32F103RBT6](STM32F103RBT6/) — STM32F103RBT6 board with EEPROM, USB, SWD, and external I/O.
+- [RP2040 Minimal Design](RP2040_Minimal_Design/) — RP2040 board with QSPI flash, USB, 12 MHz crystal, and GPIO headers.
 
 ## Repository Layout
 
