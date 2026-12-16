@@ -13,7 +13,7 @@ A 29.9 × 28.6 mm, 2-layer module for the STM32F030F4P6 (ARM Cortex-M0, TSSOP20)
 | Crystal | X1 8 MHz, C5/C6 22 pF | External clock on OSC_IN/OSC_OUT |
 | Boot circuit | J0 2-pin header, R3 100k pull-down | Shorting J0 pulls BOOT0 to `3V3` |
 | LED | L2 (PWR) and L1 (TST), 1k series resistors | Power indication; user LED on PA4 (active low) |
-| SWD interface | J2 4-pin header (3V3, SWCLK, SWDIO, GND) | Programming and debugging |
+| SWD interface | J2 4-pin header (3V3, SWCLK, SWDIO, GND) | Programming and debugging on PA14 (SWCLK) / PA13 (SWDIO) |
 | UART interface | J4 4-pin header (3V3, TX, RX, GND) | USART1 on PA9 (TX) / PA10 (RX) |
 | I/O pins | J1, J3 (1 × 10-pin headers, bottom side) | GPIO, VIN, 3V3, and GND breakout |
 
@@ -68,7 +68,7 @@ No manufacturing or bench-test results are included here.
 
 ## 7. Design Rule Verification
 
-The saved Altium DRC report dated 16 Dec 2026 records **0 violations detected** and **0 waived violations**. It was run on the routed board before the GND copper pour.
+The saved Altium DRC report dated 17 Dec 2026 records **0 violations detected** and **0 waived violations**. It was run on the routed board before the GND copper pour.
 
 | Rule | Setting |
 |---|---|
