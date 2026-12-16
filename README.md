@@ -9,6 +9,7 @@ An expanding collection of Altium Designer PCB projects. Each project folder con
 - [STM32F103C8T6 Blue Pill](STM32F103C8T6_Blue_Pill/) — STM32F103C8T6 board with USB, SWD, boot selection, and expansion headers.
 - [STM32F103RBT6](STM32F103RBT6/) — STM32F103RBT6 board with EEPROM, USB, SWD, and external I/O.
 - [RP2040 Minimal Design](RP2040_Minimal_Design/) — RP2040 board with QSPI flash, USB, 12 MHz crystal, and GPIO headers.
+- [STM32F030F4P6 Module](STM32F030F4P6_Module/) — STM32F030F4P6 module with 3.3 V regulator, 8 MHz crystal, SWD, UART, and GPIO headers.
 
 ## Repository Layout
 
