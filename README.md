@@ -11,6 +11,7 @@ An expanding collection of Altium Designer PCB projects. Each project folder con
 - [RP2040 Minimal Design](RP2040_Minimal_Design/) — RP2040 board with QSPI flash, USB, 12 MHz crystal, and GPIO headers.
 - [STM32F030F4P6 Module](STM32F030F4P6_Module/) — STM32F030F4P6 module with 3.3 V regulator, 8 MHz crystal, SWD, UART, and GPIO headers.
 - [RobotDyn Black Pill (STM32F303CCT6)](RobotDyn_Black_Pill_STM32F303CCT6/) — STM32F303CCT6 Black Pill board with USB, SWD, boot selection, and 2 × 20-pin headers.
+- [STM32F103ZET6 Minimal System](STM32F103ZET6_Minimal_System/) — STM32F103ZET6 (LQFP144) board with JTAG, UART ISP, crystals, and 2 × 36-pin headers.
 
 ## Repository Layout
 
