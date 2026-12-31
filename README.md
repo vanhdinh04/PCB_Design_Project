@@ -4,8 +4,6 @@ An expanding collection of Altium Designer PCB projects. Each project folder con
 
 ## Projects
 
-All designs have passed Altium Design Rule Check with **0 violations**.
-
 | # | Project | MCU / core | Board | Power | Key interfaces | Status |
 |---|---|---|---|---|---|---|
 | 1 | [ESP32 DevKit](ESP32_DEVKIT/) | ESP32-WROOM-32D (Xtensa LX6, Wi-Fi/BT) | 30.87 × 51.45 mm, 2 layers | USB 5 V → AMS1117 3.3 V | CP2102 USB-UART, DTR/RTS auto-download, GPIO headers | DRC passed |
@@ -36,7 +34,7 @@ All designs have passed Altium Design Rule Check with **0 violations**.
 | README images | `board-3d-top.png`, `board-3d-bottom.png`, `pcb-top.png`, `pcb-bottom.png`, `schematic.png` | — |
 | Large-schematic crops | `images/schematic/<functional-block>.png`, BOM as `images/bom.png` | `images/schematic/power-supply.png` |
 
-### Design rules commonly used
+### Design rules
 
 | Rule | Typical value | Range used across projects |
 |---|---|---|
@@ -52,7 +50,7 @@ All designs have passed Altium Design Rule Check with **0 violations**.
 | Copper pour | GND on top and bottom layers, thermal-relief connections | all projects |
 | Power-net width rules | Dedicated width rules for `GND`, `3V3`, `5V`, `VIN` and other supply nets | all projects |
 
-## Skills Demonstrated
+## Skills
 
 ### Schematic design
 
