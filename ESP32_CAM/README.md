@@ -45,42 +45,39 @@ The full schematic is large, so it is provided in three forms:
 
 - 📄 **[Full schematic and BOM (PDF)](Altium/PCB_Project/Sheet1.pdf)**: vector, zoomable without loss.
 - 🖼️ **[Full schematic image (300 dpi)](images/schematic.png)**: click to open at full resolution.
-- 🔍 **Block-by-block views** below: each functional block cropped from the 300 dpi render so it can be read directly on this page.
+- 🔍 **Block-by-block views** below: each functional block cropped from the 300 dpi render and shown at full page width so it can be read directly on this page.
 
-<table>
-  <tr>
-    <th width="50%">ESP-32S module</th>
-    <th width="50%">Camera connector (OV2640)</th>
-  </tr>
-  <tr>
-    <td><a href="images/schematic/esp32-module.png"><img src="images/schematic/esp32-module.png" alt="ESP-32S module" width="100%"></a></td>
-    <td><a href="images/schematic/camera-connector.png"><img src="images/schematic/camera-connector.png" alt="Camera connector" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th>Power supply (3.3 V / 2.8 V / 1.2 V)</th>
-    <th>Headers + microSD</th>
-  </tr>
-  <tr>
-    <td><a href="images/schematic/power-supply.png"><img src="images/schematic/power-supply.png" alt="Power supply" width="100%"></a></td>
-    <td><a href="images/schematic/headers-microsd.png"><img src="images/schematic/headers-microsd.png" alt="Headers and microSD" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th>PSRAM</th>
-    <th>LED / pull-up</th>
-  </tr>
-  <tr>
-    <td><a href="images/schematic/psram.png"><img src="images/schematic/psram.png" alt="PSRAM" width="100%"></a></td>
-    <td><a href="images/schematic/led-pullup.png"><img src="images/schematic/led-pullup.png" alt="LED and pull-ups" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th>Flash LED</th>
-    <th>Reset</th>
-  </tr>
-  <tr>
-    <td><a href="images/schematic/flash-led.png"><img src="images/schematic/flash-led.png" alt="Flash LED" width="100%"></a></td>
-    <td><a href="images/schematic/reset.png"><img src="images/schematic/reset.png" alt="Reset" width="60%"></a></td>
-  </tr>
-</table>
+#### 4.1 ESP-32S module
+
+<a href="images/schematic/esp32-module.png"><img src="images/schematic/esp32-module.png" alt="ESP-32S module" width="100%"></a>
+
+#### 4.2 Camera connector (OV2640)
+
+<a href="images/schematic/camera-connector.png"><img src="images/schematic/camera-connector.png" alt="Camera connector (OV2640)" width="70%"></a>
+
+#### 4.3 Power supply (3.3 V / 2.8 V / 1.2 V)
+
+<a href="images/schematic/power-supply.png"><img src="images/schematic/power-supply.png" alt="Power supply (3.3 V / 2.8 V / 1.2 V)" width="100%"></a>
+
+#### 4.4 Headers + microSD
+
+<a href="images/schematic/headers-microsd.png"><img src="images/schematic/headers-microsd.png" alt="Headers + microSD" width="85%"></a>
+
+#### 4.5 PSRAM
+
+<a href="images/schematic/psram.png"><img src="images/schematic/psram.png" alt="PSRAM" width="60%"></a>
+
+#### 4.6 LED / pull-up
+
+<a href="images/schematic/led-pullup.png"><img src="images/schematic/led-pullup.png" alt="LED / pull-up" width="75%"></a>
+
+#### 4.7 Flash LED
+
+<a href="images/schematic/flash-led.png"><img src="images/schematic/flash-led.png" alt="Flash LED" width="70%"></a>
+
+#### 4.8 Reset
+
+<a href="images/schematic/reset.png"><img src="images/schematic/reset.png" alt="Reset" width="45%"></a>
 
 <details>
 <summary><b>Bill of materials</b> (click to expand)</summary>
