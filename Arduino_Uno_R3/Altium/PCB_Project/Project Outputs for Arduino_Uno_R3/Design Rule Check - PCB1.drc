@@ -1,0 +1,57 @@
+Protel Design System Design Rule Check
+PCB File : D:\Project_Hardware_Design_PCB\Arduino Uno R3\PCB_Project\PCB1.PcbDoc
+Date     : 31/12/2026
+Time     : 11:10:42 PM
+
+Processing Rule : Clearance Constraint (Gap=6.693mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=9.842mil) (Max=59.055mil) (Preferred=19.685mil) (InNet('+5V') Or InNet('+3V3') Or InNet('GND') Or InNet('VIN') Or InNet('PWRIN') Or InNet('XUSB') Or InNet('USBVCC') Or InNet('UGND') Or InNet('USHIELD') Or InNet('AVCC'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=9.842mil) (Max=59.055mil) (Preferred=9.842mil) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=1mil) (Max=137.795mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=3.543mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0mil) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0.039mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 10mil ) (All),(All) 
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 0
+Waived Violations : 0
+Time Elapsed        : 00:00:01

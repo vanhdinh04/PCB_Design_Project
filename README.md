@@ -14,6 +14,7 @@ An expanding collection of Altium Designer PCB projects. Each project folder con
 - [STM32F103ZET6 Minimal System](STM32F103ZET6_Minimal_System/) — STM32F103ZET6 (LQFP144) board with JTAG, UART ISP, crystals, and 2 × 36-pin headers.
 - [STM32F030F4P6 Minimum System](STM32F030F4P6_Minimum_System/) — Micro-USB powered STM32F030F4P6 board with reset/user buttons, SWD, and 2 × 12-pin headers.
 - [ESP32-CAM](ESP32_CAM/) — ESP-32S camera board with OV2640 connector, PSRAM, microSD, flash LED, and 3.3/2.8/1.2 V rails.
+- [Arduino Uno R3](Arduino_Uno_R3/) — Uno Rev3 re-implementation with ATmega328P, ATmega16U2 USB-serial bridge, auto power selection, and shield headers.
 
 ## Repository Layout
 
