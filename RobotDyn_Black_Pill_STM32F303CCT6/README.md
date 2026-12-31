@@ -4,6 +4,24 @@
 
 A 2-layer recreation of the RobotDyn Black Pill board for the STM32F303CCT6 (ARM Cortex-M4F, LQFP48), based on the original RobotDyn schematic. It provides micro-USB power and data, a 3.3 V LDO, 8 MHz and 32.768 kHz crystals, BOOT0/BOOT1 selection, a reset button, SWD, status LEDs, and two 1 × 20 headers in the Blue Pill pinout.
 
+### Key specifications
+
+| Parameter | Value |
+|---|---|
+| Board size | 53 × 18 mm |
+| Layers / copper | 2 layers, 1 oz copper (35 µm / 1.4 mil) |
+| Components | 35 (24 on the bottom layer) |
+| Nets | 51 |
+| Vias | 30 × 0.61/0.305 mm |
+| Track widths | 0.203 mm signal; 0.305 mm `3V3`, `5V`, `GND` |
+| Minimum clearance | 0.152 mm |
+| Copper pour | GND on top and bottom layers |
+| Supply input | 5 V from micro-USB (via D2) or the header |
+| On-board rail | 3.3 V (MIC5207, 180 mA) |
+| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+
+Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
+
 ## 2. System Architecture
 
 | Block | Main parts | Function |
@@ -24,6 +42,15 @@ Micro-USB D−/D+ ──22 Ω──► PA11 / PA12
 SWD header J2 ──► SWDIO / SWCLK      BOOT header J1 ──► BOOT0 / BOOT1
 STM32 GPIO ──► J3 / J4 headers       PC13 ──► user LED
 ```
+
+### Design highlights
+
+- **Fixes the classic Blue Pill USB defects.** D+ is pulled up by R6 = 1.5 kΩ to 3.3 V (D+ idle ≈ 3.0 V), both data lines have 22 Ω series resistors, and D2 isolates `VBUS` from the header `5V` pin so an external supply cannot back-feed the host.
+- **Low-noise LDO.** The MIC5207 is a 180 mA LDO with a bypass pin; C6 = 470 pF on `BYP` reduces output noise and C5 = 4.7 µF satisfies the ≥2.2 µF output capacitance needed for stability.
+- **Thermal check.** With ≈0.35 V across D2, the LDO input is ≈4.65 V; at the full 180 mA, P = (4.65 − 3.3) × 0.18 ≈ 0.24 W, and with θ_JA = 235 °C/W (SOT-23-5) the junction rise is ≈57 °C, acceptable at room temperature.
+- **Narrow form factor.** 24 of 35 parts are placed on the bottom side, reducing the width to 18 mm while keeping the Blue Pill-compatible 2 × 20 pinout.
+- **Clocks.** HSE 8 MHz with 20 pF caps (C_L ≈ 13–15 pF incl. stray), R9 = 1 MΩ bias; LSE 32.768 kHz with 15 pF caps (C_L ≈ 10–12.5 pF incl. stray), a typical value for 12.5 pF watch crystals.
+- **Analog supply.** `VDDA/VREF+` is tied to 3.3 V with dedicated decoupling (C11 = 4.7 µF plus 100 nF capacitors) in the *J-Link and Filter* block.
 
 ## 3. Board View
 
@@ -94,3 +121,22 @@ RobotDyn_Black_Pill_STM32F303CCT6/
 ```
 
 Open `Altium/PCB_Project/PCB_Project.PrjPcb` in Altium Designer to inspect the editable project.
+
+## 9. Limitations and Future Improvements
+
+| # | Limitation | Consequence | Proposed improvement |
+|---|---|---|---|
+| 1 | `VBAT` is only routed to header J3; it is not tied to 3.3 V on the board. | With no battery connected, `VBAT` floats; ST requires `VBAT` to be connected to `VDD` when no battery is used. | Add a 0 Ω link or Schottky diode from 3.3 V to `VBAT`. |
+| 2 | Blue user LED (D1) driven from 3.3 V through 1 kΩ. | With V_F ≈ 2.8–3.0 V the current is only (3.3 − 2.9)/1 kΩ ≈ 0.4 mA, so the LED may be barely visible. | Reduce R1 to ≈ 220–330 Ω or use a red/green LED with lower V_F. |
+| 3 | MIC5207 limits the 3.3 V rail to 180 mA. | Little budget remains for external sensors/modules powered from the `3V3` header pin. | Specify the available current on the pinout, or use a 300–500 mA LDO. |
+| 4 | No direct ferrite/LC filtering of `VDDA`. | ADC/DAC/comparator accuracy of the F303 analog peripherals is limited by digital noise. | Insert a ferrite bead between 3.3 V and `VDDA`. |
+| 5 | USB D+/D− are routed as ordinary 2-layer traces without a controlled 90 Ω differential impedance. | Acceptable for 12 Mbit/s Full-Speed over a few centimetres, but not compliant-by-design; signal integrity is not guaranteed for longer runs. | Route D+/D− as a length-matched pair with an impedance-calculated width/gap, or move to a 4-layer stack-up with a solid reference plane. |
+| 6 | No ESD protection on the USB connector. | Connector pins are exposed to electrostatic discharge during plugging; the MCU USB pins are the only protection. | Add a low-capacitance USB ESD array (e.g. a TVS diode array on VBUS, D+, D−) next to the connector. |
+| 7 | The design has only been verified by DRC; it has not been fabricated, assembled or bench-tested. | Electrical behaviour (power-up, clocks, programming, current consumption) is unverified. | Fabricate a prototype, then verify rails, oscillator start-up, programming interface and thermal behaviour, and record the results in a revision history. |
+
+## 10. References
+
+- [STM32F303CC Product Page and Datasheet — STMicroelectronics](https://www.st.com/en/microcontrollers-microprocessors/stm32f303cc.html)
+- [MIC5207 180 mA Low-Noise LDO — Microchip](https://www.microchip.com/en-us/product/MIC5207)
+- [RobotDyn Black Pill (STM32F303CCT6) board reference — STM32-base](https://stm32-base.org/boards/STM32F303CCT6-RobotDyn-Black-Pill)
+- [RobotDyn STM32F303CCT6 Mini System Dev Board — RobotDyn](https://robotdyn.com/stm32f303cct6-256-kb-flash-stm32-arm-cortexr-m4-mini-system-dev-board-3326a9dd-3c19-11e9-910a-901b0ebb3621.html/amp)

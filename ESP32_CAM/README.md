@@ -4,6 +4,24 @@
 
 A 2-layer camera board based on the AI-Thinker ESP32-CAM reference design (V1.6 schematic). It combines an ESP-32S Wi-Fi/Bluetooth module, a 24-pin FPC connector for an OV2640 camera, an SPI PSRAM, a microSD slot, a flash LED, and two 1 × 8 headers, all within the ESP32-CAM form factor with a copper-free antenna keep-out area.
 
+### Key specifications
+
+| Parameter | Value |
+|---|---|
+| Board size | 27.0 × 40.5 mm (ESP32-CAM form factor) |
+| Layers / copper | 2 layers, 1 oz copper (35 µm / 1.4 mil) |
+| Components | 47 (21 on the bottom layer) |
+| Nets | 44 |
+| Vias | 103 × 0.6/0.3 mm |
+| Track widths | 0.2 mm signal; 0.3–0.8 mm power nets |
+| Minimum clearance | 0.17 mm (6.693 mil) |
+| Copper pour | GND on top and bottom layers (antenna region kept free) |
+| Supply input | 5 V on header P1/P2 |
+| On-board rails | 3.3 V (AMS1117-3.3), 2.8 V and 1.2 V (XC6206) for the camera |
+| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+
+Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
+
 ## 2. System Architecture
 
 | Block | Main parts | Function |
@@ -25,6 +43,17 @@ ESP-32S ◄── DVP data / SCCB ──► Cam1        ESP-32S ◄── SPI �
 ESP-32S ◄── HS2 (SDMMC) ──► microSD         GPIO4 ──► S8050 ──► flash LED
 ESP-32S UART0, GPIO ──► P1 / P2 headers
 ```
+
+### Design highlights
+
+- **Switched camera power domain.** Q2 (P-MOSFET) connects 3.3 V to `CAM_VDD` only when `CAM_PWR` (GPIO32) is driven low; R14 = 10 kΩ keeps the gate high so the camera is unpowered by default. `CAM_VDD` feeds two XC6206 LDOs for the OV2640 analog (2.8 V) and core (1.2 V) rails.
+- **LDO headroom.** The XC6206 needs ≈0.2 V dropout at 100 mA; the 3.3 → 2.8 V regulator has 0.5 V margin. The 3.3 → 1.2 V regulator dissipates 2.1 V × I (≈21 mW per 10 mA of core current), which is why it uses a separate SOT-23 device.
+- **Strapping-pin awareness.** The microSD `HS2_DATA2` line is GPIO12 (MTDI), which selects the internal flash voltage at reset. R7, its pull-up, is deliberately **not fitted** (NC): a pull-up would select 1.8 V and stop the 3.3 V flash from booting. GPIO0 has R19 = 10 kΩ to 3.3 V and doubles as the camera `XCLK` output.
+- **Flash LED driver.** GPIO4 drives Q1 (S8050) through R13 = 1 kΩ: I_B = (3.3 − 0.7) V / 1 kΩ ≈ 2.6 mA, enough to saturate the transistor for a few hundred mA of LED current; R12 = 10 kΩ keeps the LED off while GPIO4 floats during reset.
+- **Reset.** `EN` uses R6 = 10 kΩ and C7 = 100 nF (τ = 1 ms) with tact switch K1.
+- **PSRAM.** A 64 Mbit SPI PSRAM (U5) on GPIO16/GPIO17 provides the frame buffer required for JPEG capture at higher resolutions.
+- **RF layout.** The ESP-32S antenna sits at the board edge over a region with no copper pour, components or traces on either layer.
+- **Bulk capacitance.** C4 = 100 µF (tantalum 3528) on 3.3 V absorbs Wi-Fi transmit bursts; the ESP32-CAM is known to brown out on weak 5 V supplies.
 
 ## 3. Board View
 
@@ -140,3 +169,23 @@ ESP32_CAM/
 ```
 
 Open `Altium/PCB_Project/ESP32_CAM.PrjPcb` in Altium Designer to inspect the editable project.
+
+## 9. Limitations and Future Improvements
+
+| # | Limitation | Consequence | Proposed improvement |
+|---|---|---|---|
+| 1 | Flash LED has no current-setting resistor; its current is limited only by the transistor gain (I_C ≤ h_FE × 2.6 mA) and the LED forward voltage. | LED current varies widely between parts (h_FE of the S8050 spans roughly 100–400) and can exceed the LED/transistor rating, heating the board and loading the 3.3 V rail. | Add a series resistor sized for the target current (e.g. (3.3 − V_F)/I_LED) or use a constant-current driver. |
+| 2 | GPIO4 is shared between the flash LED and `HS2_DATA1` of the microSD interface (inherited from the AI-Thinker design). | The flash LED flickers during SD-card access, and the LED driver loads the SD data line. | Move the flash LED to a free GPIO, or use the SD card in 1-bit mode and dedicate GPIO4 to the LED. |
+| 3 | `EN` RC delay of 1 ms (10 kΩ, 100 nF). | Espressif recommends a 10 kΩ / 1 µF delay (τ = 10 ms) so the chip leaves reset after the supply has settled; 1 ms may be too short with slow supplies. | Increase C7 to 1 µF. |
+| 4 | microSD pull-ups are 47 kΩ. | Weak pull-ups give slow edges on the SDMMC bus; Espressif recommends 10 kΩ pull-ups on SD data/command lines. | Use 10 kΩ pull-ups (keeping GPIO12 handled through eFuse configuration or left unpulled). |
+| 5 | Camera DVP bus (PCLK up to ≈20 MHz, 8 data lines) routed without length matching or a continuous reference plane on a 2-layer board. | Timing skew and crosstalk can cause image artefacts at high pixel clocks. | Length-match the DVP group relative to PCLK, keep it over unbroken GND, or move to 4 layers. |
+| 6 | No reverse-polarity or over-voltage protection on the 5 V input, and no USB-UART bridge. | A reversed supply destroys the board; programming requires an external USB-UART adapter. | Add a series Schottky/ideal diode and consider an on-board USB-UART with auto-reset. |
+| 7 | The design has only been verified by DRC; it has not been fabricated, assembled or bench-tested. | Electrical behaviour (power-up, clocks, programming, current consumption) is unverified. | Fabricate a prototype, then verify rails, oscillator start-up, programming interface and thermal behaviour, and record the results in a revision history. |
+
+## 10. References
+
+- [ESP32-CAM camera development board (schematic and documentation) — Ai-Thinker](https://docs.ai-thinker.com/en/esp32-cam)
+- [ESP Hardware Design Guidelines (ESP32) — Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/index.html)
+- [OV2640 Color CMOS UXGA Camera Sensor Datasheet — OmniVision (hosted by Espressif)](https://dl.espressif.com/dl/schematics/Camera_OV2640.pdf)
+- [XC6206 Series Positive Voltage Regulators — Torex](https://product.torexsemi.com/en/series/xc6206)
+- [AMS1117 1 A Low-Dropout Voltage Regulator Datasheet — Advanced Monolithic Systems](https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf)

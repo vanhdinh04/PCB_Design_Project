@@ -4,6 +4,24 @@
 
 A 50 × 50 mm, 2-layer RP2040 board based on the Raspberry Pi *RP2040 Minimal Design Example* (see [Hardware design with RP2040](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf)). It provides USB power and data, a 3.3 V regulator, 16 MB QSPI flash, a 12 MHz crystal, a USB boot header, and two 2 × 18 headers that break out GPIO0–GPIO29, RUN, and SWD.
 
+### Key specifications
+
+| Parameter | Value |
+|---|---|
+| Board size | 50 × 50 mm, rounded corners, four mounting holes |
+| Layers / copper | 2 layers, 1 oz copper (35 µm / 1.4 mil) |
+| Components | 30 (all on the top layer) |
+| Nets | 51 |
+| Vias | 64 (62 × 0.6/0.3 mm, 2 × 1.2/1.0 mm) |
+| Track widths | 0.254 mm signal; 0.4 mm `+3V3`, `+1V1`, `GND` |
+| Minimum clearance | 0.15 mm |
+| Copper pour | GND on top and bottom layers |
+| Supply input | 5 V from micro-USB (`VBUS`) |
+| On-board rails | 3.3 V (NCP1117ST33T3G, 1 A); 1.1 V core from the RP2040 internal regulator |
+| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+
+Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
+
 ## 2. System Architecture
 
 | Block | Main parts | Function |
@@ -22,6 +40,15 @@ Micro-USB D+/D− ──27 Ω──► USB_DP / USB_DM
 W25Q128 flash ◄── QSPI ──► RP2040 ◄── 12 MHz crystal
 RP2040 GPIO0–29, RUN, SWD ──► J3 / J4 headers
 ```
+
+### Design highlights
+
+- **Faithful implementation of the Raspberry Pi minimal design.** Component values follow *Hardware design with RP2040*: 12 MHz crystal with 15 pF load capacitors and a 1 kΩ series resistor (R5) that limits crystal drive, 27 Ω USB series resistors (R3/R4), and a 10 kΩ pull-up on `QSPI_SS`.
+- **Crystal loading.** C_L = (15 × 15)/(15 + 15) + C_stray ≈ 7.5 + 2.5–4.5 ≈ 10–12 pF, matching a 10 pF-class 12 MHz crystal as used in the reference design.
+- **Internal core regulator.** `VREG_VIN` is fed from 3.3 V and `VREG_VOUT` generates `+1V1` for `DVDD`; C6–C8 (100 nF + 1 µF) decouple the core rail, and C9–C16 provide one 100 nF capacitor per `IOVDD` pin.
+- **USB BOOTSEL without a dedicated button.** Shorting header J2 pulls `QSPI_SS` low through R1 = 1 kΩ at reset, forcing the ROM USB bootloader (the 1 kΩ/10 kΩ divider keeps `QSPI_SS` ≤ 0.3 V when shorted).
+- **QSPI placement.** The W25Q128JV (16 MB) is placed adjacent to the RP2040 QSPI pins to keep the six QSPI traces short, which is critical because XIP code executes directly from Flash.
+- **Power budget.** NCP1117 dissipation at 150 mA: (5 − 3.3) × 0.15 ≈ 0.26 W in a SOT-223 package. The 0.4 mm power tracks carry ≈1.25 A (IPC-2221, external layer, 1 oz copper, 10 °C rise).
 
 ## 3. Board View
 
@@ -92,3 +119,22 @@ RP2040_Minimal_Design/
 ```
 
 Open `Altium/PCB_Project/PCB_Project.PrjPcb` in Altium Designer to inspect the editable project.
+
+## 9. Limitations and Future Improvements
+
+| # | Limitation | Consequence | Proposed improvement |
+|---|---|---|---|
+| 1 | No RUN (reset) or BOOTSEL push-buttons; both are accessed through headers. | Entering the bootloader requires a jumper and a power cycle, which is inconvenient during development. | Add tactile switches on `RUN` and on the `QSPI_SS` path (with the existing 1 kΩ resistor). |
+| 2 | No protection on `VBUS` (no diode, fuse or ESD array). | Back-feed and ESD risks; a short loads the host port directly. | Add a PTC fuse, a Schottky/ideal diode and a USB ESD array. |
+| 3 | NCP1117 is a 1 V-class dropout LDO operated from USB. | With `VBUS` at 4.75 V the headroom is 1.45 V, only slightly above the ≈1.1–1.2 V dropout at high current. | Use a low-dropout LDO (≤0.3 V) if additional loads or a series protection diode are added. |
+| 4 | `ADC_AVDD` is connected directly to 3.3 V. | ADC noise performance is limited by digital switching noise on the 3.3 V rail. | Add an RC/ferrite filter on `ADC_AVDD` as suggested in the RP2040 hardware design guide. |
+| 5 | USB D+/D− are routed as ordinary 2-layer traces without a controlled 90 Ω differential impedance. | Acceptable for 12 Mbit/s Full-Speed over a few centimetres, but not compliant-by-design; signal integrity is not guaranteed for longer runs. | Route D+/D− as a length-matched pair with an impedance-calculated width/gap, or move to a 4-layer stack-up with a solid reference plane. |
+| 6 | No SWD connector; `SWD`/`SWCLK` are only on the 2×18 headers. | Debugging requires jumper wires. | Add a 3-pin or 10-pin Cortex debug connector. |
+| 7 | The design has only been verified by DRC; it has not been fabricated, assembled or bench-tested. | Electrical behaviour (power-up, clocks, programming, current consumption) is unverified. | Fabricate a prototype, then verify rails, oscillator start-up, programming interface and thermal behaviour, and record the results in a revision history. |
+
+## 10. References
+
+- [RP2040 Datasheet — Raspberry Pi](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)
+- [Hardware design with RP2040 (Minimal Design Example) — Raspberry Pi](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf)
+- [W25Q128JV 128 Mbit Serial Flash Datasheet — Winbond](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/256_W25Q128JV.pdf)
+- [NCP1117 1 A Low-Dropout Regulator — onsemi](https://www.onsemi.com/products/power-management/linear-regulators-ldo/ncp1117)

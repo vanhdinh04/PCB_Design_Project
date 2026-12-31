@@ -4,6 +4,24 @@
 
 A 110 × 75 mm, 2-layer minimal system board for the STM32F103ZET6 (ARM Cortex-M3, LQFP144). It provides USB-A power with a power switch, a 3.3 V regulator, 8 MHz and 32.768 kHz crystals, a 20-pin JTAG connector, a UART ISP header, BOOT0 jumper, reset button, status LEDs, and two 2 × 36 headers that break out the MCU I/O.
 
+### Key specifications
+
+| Parameter | Value |
+|---|---|
+| Board size | 110 × 75 mm, four corner mounting holes |
+| Layers / copper | 2 layers, 1 oz copper (35 µm / 1.4 mil) |
+| Components | 41 (13 on the bottom layer) |
+| Nets | 126 |
+| Vias | 116 × 0.6/0.3 mm |
+| Track widths | 0.25 mm signal; 0.3 mm `3V3`, `VCC`, `GND` |
+| Minimum clearance | 0.2 mm (0.5 mm via-to-via) |
+| Copper pour | GND on top and bottom layers |
+| Supply input | 5 V from the USB-A connector, switched by K1 |
+| On-board rail | 3.3 V (AMS1117-3.3) |
+| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+
+Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
+
 ## 2. System Architecture
 
 | Block | Main parts | Function |
@@ -25,6 +43,17 @@ JTAG J1 ──► JTAG pins          ISP header P8 ──► PA9 / PA10 (USART1)
 BOOT0 jumper P4 ──► BOOT0      PE2 ──► user LED
 STM32 GPIO A–G ──► P6 / P7 headers
 ```
+
+### Design highlights
+
+- **Full I/O breakout of an LQFP144.** GPIO ports A–G are brought out to two 2 × 36 headers; 126 nets are routed on two layers with 0.25 mm tracks and 116 vias.
+- **Placement of decoupling and crystal parts.** The crystal load capacitors and the 100 nF decoupling capacitors (C1–C7) are placed on the bottom layer close to the MCU supply pins, reducing the loop area between each VDD/VSS pair and its capacitor.
+- **Backup domain handled correctly.** `VBAT` is tied to 3.3 V with C20 = 100 nF, as ST requires when no battery is fitted.
+- **Full 20-pin JTAG.** nTRST/TDI/TMS/TCK/TDO/nRST are available on the standard ARM 20-pin header with 10 kΩ pull-ups (R4–R6), supporting both JTAG and SWD probes.
+- **UART ISP.** USART1 (`PA9/PA10`) is exposed on P8 for the ROM bootloader; `BOOT0` is set by R10 = 1 kΩ and jumper P4.
+- **Power switch.** K1 disconnects the USB `VCC` from the board, so the board can be power-cycled without unplugging the cable.
+- **Reset timing.** R9 = 10 kΩ and C18 = 10 µF give τ = R·C = 0.1 s on `nRST`.
+- **LED budget.** Power LED: (5 − 2.0) V / 1 kΩ ≈ 3 mA; the `PE2` LED is powered from 5 V and sunk by the 5 V-tolerant pin.
 
 ## 3. Board View
 
@@ -101,3 +130,22 @@ STM32F103ZET6_Minimal_System/
 ```
 
 Open `Altium/PCB_Project/PCB_Project.PrjPcb` in Altium Designer to inspect the editable project.
+
+## 9. Limitations and Future Improvements
+
+| # | Limitation | Consequence | Proposed improvement |
+|---|---|---|---|
+| 1 | `BOOT0` is pulled **up** by R10 = 1 kΩ; jumper P4 must be fitted to pull it to GND. | Without the jumper the MCU starts the system bootloader instead of the user program; with the jumper fitted, R10 wastes 3.3 V / 1 kΩ = 3.3 mA continuously. | Invert the logic: 10 kΩ pull-down on `BOOT0` and a jumper to 3.3 V, so the default is boot-from-Flash. |
+| 2 | NRST capacitor C18 = 10 µF (τ = 0.1 s). | ST recommends ≈0.1 µF. A 10 µF capacitor slows the internal reset pulse and the watchdog/software reset outputs, and can prevent debug probes from asserting reset reliably. | Reduce C18 to 100 nF (τ = 1 ms). |
+| 3 | Only seven 100 nF capacitors for eleven `VDD` pins plus `VDDA`/`VREF+`, and no bulk capacitor at the MCU. | Higher supply noise and ground bounce at the MCU; AN2586 recommends 100 nF per supply pin plus a 10 µF bulk capacitor. | Add 100 nF per pin, 4.7–10 µF bulk near the MCU, and 1 µF + 10 nF on `VDDA`/`VREF+`. |
+| 4 | `VDDA` and `VREF+` are tied directly to 3.3 V. | ADC accuracy is limited by digital noise on the 3.3 V rail. | Add a ferrite bead/LC filter for `VDDA` and a dedicated reference decoupling on `VREF+`. |
+| 5 | AMS1117 output decoupling is 10 µF + 100 nF only. | Marginal compared with the 22 µF output capacitor used in the AMS1117 application circuit. | Increase to ≥22 µF with suitable ESR. |
+| 6 | The USB-A connector supplies power only; D+/D− go to header P3 through 200 Ω, not to the MCU USB pins (`PA11/PA12`). | No native USB device function on the board. | Route `PA11/PA12` to a USB-B/micro-B connector with 22 Ω series resistors and a 1.5 kΩ D+ pull-up. |
+| 7 | Large 110 × 75 mm 2-layer board with 126 nets. | Return paths are interrupted where tracks cut the pours, increasing EMI. | Stitch the top and bottom GND pours with additional vias, or use a 4-layer stack-up with a solid GND plane. |
+| 8 | The design has only been verified by DRC; it has not been fabricated, assembled or bench-tested. | Electrical behaviour (power-up, clocks, programming, current consumption) is unverified. | Fabricate a prototype, then verify rails, oscillator start-up, programming interface and thermal behaviour, and record the results in a revision history. |
+
+## 10. References
+
+- [STM32F103ZE Product Page and Datasheet — STMicroelectronics](https://st.com/en/microcontrollers-microprocessors/stm32f103ze.html)
+- [AN2586: Getting started with STM32F10xxx hardware development (includes an STM32F103ZE reference schematic) — STMicroelectronics](https://www.st.com.cn/resource/en/application_note/an2586-getting-started-with-stm32f10xxx-hardware-development-stmicroelectronics.pdf)
+- [AMS1117 1 A Low-Dropout Voltage Regulator Datasheet — Advanced Monolithic Systems](https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf)

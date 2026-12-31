@@ -4,6 +4,24 @@
 
 A 29.9 × 28.6 mm, 2-layer module for the STM32F030F4P6 (ARM Cortex-M0, TSSOP20). It includes a 3.3 V regulator, an 8 MHz crystal, a boot jumper, power and test LEDs, SWD and UART headers, and two 1 × 10 headers that break out the MCU I/O.
 
+### Key specifications
+
+| Parameter | Value |
+|---|---|
+| Board size | 29.87 × 28.6 mm, four 2.2 mm corner mounting holes |
+| Layers / copper | 2 layers, 1 oz copper (35 µm / 1.4 mil) |
+| Components | 19 (2 on the bottom layer) |
+| Nets | 22 |
+| Vias | 11 × 0.6/0.3 mm |
+| Track widths | 0.2 mm signal; 0.3 mm `VIN`, `3V3`, `GND` |
+| Minimum clearance | 0.2 mm |
+| Copper pour | GND on top and bottom layers |
+| Supply input | `VIN` header pin (≥4.5 V for the AMS1117-3.3) |
+| On-board rail | 3.3 V (AMS1117-3.3, SOT-223) |
+| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+
+Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
+
 ## 2. System Architecture
 
 | Block | Main parts | Function |
@@ -23,6 +41,14 @@ SWD header J2 ◄──► STM32F030F4P6 ◄──► UART header J4
 BOOT0 jumper J0 ──► BOOT0         PA4 ──► TST LED
 STM32 GPIO ──► J1 / J3 headers
 ```
+
+### Design highlights
+
+- **Minimal TSSOP20 system.** Only the circuitry required by ST AN4325 is fitted: one regulator, a crystal, NRST decoupling (C2 = 100 nF, using the internal pull-up), a BOOT0 pull-down and SWD/UART access.
+- **Safe default boot.** R3 = 100 kΩ holds `BOOT0` low (boot from Flash); shorting J0 pulls it to 3.3 V to enter the system bootloader for UART programming through J4 (`PA9/PA10`).
+- **Clock.** 8 MHz crystal with 22 pF caps: C_L ≈ 11 pF + C_stray ≈ 14–16 pF.
+- **LED budget.** (3.3 − 2.0) V / 1 kΩ ≈ 1.3 mA for the power LED; the `PA4` test LED is active-low (sink current ≈1.3 mA red, ≈0.4 mA blue).
+- **Compact mechanical design.** 29.9 × 28.6 mm with the 1 × 10 headers mounted on the bottom side so the module can be soldered or plugged onto a carrier board.
 
 ## 3. Board View
 
@@ -93,3 +119,20 @@ STM32F030F4P6_Module/
 ```
 
 Open `Altium/PCB_Project/PCB_Project.PrjPcb` in Altium Designer to inspect the editable project.
+
+## 9. Limitations and Future Improvements
+
+| # | Limitation | Consequence | Proposed improvement |
+|---|---|---|---|
+| 1 | Output capacitance of the AMS1117: 4.7 µF (C4) on `3V3`. | The AMS1117 application circuit uses a 22 µF (tantalum) output capacitor; a smaller, low-ESR ceramic capacitor may leave the LDO with insufficient phase margin (oscillation or poor transient response). | Fit ≥10–22 µF with ESR in the range specified by the datasheet (tantalum or ceramic plus series resistance). |
+| 2 | Single 100 nF capacitor (C1) shared by `VDD` and `VDDA`. | AN4325 recommends 100 nF per `VDD` pin plus 1 µF + 10 nF on `VDDA`; analog performance and robustness against supply transients are reduced. | Add a dedicated 1 µF + 10 nF on `VDDA`, optionally behind a ferrite bead. |
+| 3 | No reverse-polarity or over-voltage protection on `VIN`. | A reversed or excessive supply on the header can destroy the regulator and MCU. | Add a series Schottky diode and, if needed, a TVS diode. |
+| 4 | No reset button. | Reset is only possible through SWD or power cycling. | Add a tactile switch from `NRST` to GND. |
+| 5 | The DRC was run before the GND copper pour. | Clearances of the final poured copper were not part of the saved report. | Re-run DRC after pouring and archive that report. |
+| 6 | The design has only been verified by DRC; it has not been fabricated, assembled or bench-tested. | Electrical behaviour (power-up, clocks, programming, current consumption) is unverified. | Fabricate a prototype, then verify rails, oscillator start-up, programming interface and thermal behaviour, and record the results in a revision history. |
+
+## 10. References
+
+- [STM32F030F4 Product Page and Datasheet — STMicroelectronics](https://www.st.com/en/microcontrollers-microprocessors/stm32f030f4.html)
+- [AN4325: Getting started with STM32F030xx and STM32F070xx series hardware development — STMicroelectronics](https://www.st.com/resource/en/application_note/dm00089834.pdf)
+- [AMS1117 1 A Low-Dropout Voltage Regulator Datasheet — Advanced Monolithic Systems](https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf)
