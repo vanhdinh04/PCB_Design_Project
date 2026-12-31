@@ -4,21 +4,21 @@ An expanding collection of Altium Designer PCB projects. Each project folder con
 
 ## Projects
 
-All designs have passed Altium Design Rule Check with **0 violations**. None has been fabricated or bench-tested yet.
+All designs have passed Altium Design Rule Check with **0 violations**.
 
 | # | Project | MCU / core | Board | Power | Key interfaces | Status |
 |---|---|---|---|---|---|---|
-| 1 | [ESP32 DevKit](ESP32_DEVKIT/) | ESP32-WROOM-32D (Xtensa LX6, Wi-Fi/BT) | 30.87 × 51.45 mm, 2 layers | USB 5 V → AMS1117 3.3 V | CP2102 USB-UART, DTR/RTS auto-download, GPIO headers | DRC passed · not fabricated |
-| 2 | [HS1101 Humidity Measurement](Humidity_Measurement_HS1101/) | PIC16F877A (8-bit PIC) | 83.11 × 49.33 mm, 2 layers | DC jack → LM7805 5 V | HS1101 + NE555 C-to-f sensor, 16×2 LCD, ICSP | DRC passed · not fabricated |
-| 3 | [STM32F103C8T6 Blue Pill](STM32F103C8T6_Blue_Pill/) | STM32F103C8T6 (Cortex-M3) | 53.34 × 22.86 mm, 2 layers | USB 5 V → RT9193 3.3 V | USB FS, SWD, BOOT0/1, 2 × 20-pin headers | DRC passed · not fabricated |
-| 4 | [STM32F103RBT6](STM32F103RBT6/) | STM32F103RBT6 (Cortex-M3) | 49 × 49 mm, 2 layers | USB 5 V → AMS1117 3.3 V | USB FS, AT24C08 I²C EEPROM, SWD, 2 × 26-pin headers | DRC passed · not fabricated |
-| 5 | [RP2040 Minimal Design](RP2040_Minimal_Design/) | RP2040 (dual Cortex-M0+) | 50 × 50 mm, 2 layers | USB 5 V → NCP1117 3.3 V, internal 1.1 V | 16 MB QSPI flash, USB FS, BOOTSEL, 2 × 18-pin headers | DRC passed · not fabricated |
-| 6 | [STM32F030F4P6 Module](STM32F030F4P6_Module/) | STM32F030F4P6 (Cortex-M0) | 29.87 × 28.6 mm, 2 layers | `VIN` → AMS1117 3.3 V | SWD, UART, BOOT0 jumper, 2 × 10-pin headers | DRC passed · not fabricated |
-| 7 | [RobotDyn Black Pill (STM32F303CCT6)](RobotDyn_Black_Pill_STM32F303CCT6/) | STM32F303CCT6 (Cortex-M4F) | 53 × 18 mm, 2 layers | USB 5 V → MIC5207 3.3 V | USB FS, SWD, BOOT0/1, 2 × 20-pin headers | DRC passed · not fabricated |
-| 8 | [STM32F103ZET6 Minimal System](STM32F103ZET6_Minimal_System/) | STM32F103ZET6 (Cortex-M3, LQFP144) | 110 × 75 mm, 2 layers | USB-A 5 V (switched) → AMS1117 3.3 V | 20-pin JTAG, UART ISP, 2 × 36-pin headers | DRC passed · not fabricated |
-| 9 | [STM32F030F4P6 Minimum System](STM32F030F4P6_Minimum_System/) | STM32F030F4P6 (Cortex-M0) | 39.4 × 27.7 mm, 2 layers | USB 5 V → AMS1117 3.3 V | SWD, reset and user buttons, 2 × 12-pin headers | DRC passed · not fabricated |
-| 10 | [ESP32-CAM](ESP32_CAM/) | ESP-32S (Xtensa LX6, Wi-Fi/BT) | 27 × 40.5 mm, 2 layers | 5 V → AMS1117 3.3 V, XC6206 2.8 V/1.2 V | OV2640 DVP camera, SPI PSRAM, microSD, flash LED | DRC passed · not fabricated |
-| 11 | [Arduino Uno R3](Arduino_Uno_R3/) | ATmega328P + ATmega16U2 (8-bit AVR) | 68.58 × 53.34 mm, 2 layers | DC jack/USB with auto-selection → 5 V, 3.3 V | USB-serial bridge, auto-reset, 2 × ICSP, shield headers | DRC passed · not fabricated |
+| 1 | [ESP32 DevKit](ESP32_DEVKIT/) | ESP32-WROOM-32D (Xtensa LX6, Wi-Fi/BT) | 30.87 × 51.45 mm, 2 layers | USB 5 V → AMS1117 3.3 V | CP2102 USB-UART, DTR/RTS auto-download, GPIO headers | DRC passed |
+| 2 | [HS1101 Humidity Measurement](Humidity_Measurement_HS1101/) | PIC16F877A (8-bit PIC) | 83.11 × 49.33 mm, 2 layers | DC jack → LM7805 5 V | HS1101 + NE555 C-to-f sensor, 16×2 LCD, ICSP | DRC passed |
+| 3 | [STM32F103C8T6 Blue Pill](STM32F103C8T6_Blue_Pill/) | STM32F103C8T6 (Cortex-M3) | 53.34 × 22.86 mm, 2 layers | USB 5 V → RT9193 3.3 V | USB FS, SWD, BOOT0/1, 2 × 20-pin headers | DRC passed |
+| 4 | [STM32F103RBT6](STM32F103RBT6/) | STM32F103RBT6 (Cortex-M3) | 49 × 49 mm, 2 layers | USB 5 V → AMS1117 3.3 V | USB FS, AT24C08 I²C EEPROM, SWD, 2 × 26-pin headers | DRC passed |
+| 5 | [RP2040 Minimal Design](RP2040_Minimal_Design/) | RP2040 (dual Cortex-M0+) | 50 × 50 mm, 2 layers | USB 5 V → NCP1117 3.3 V, internal 1.1 V | 16 MB QSPI flash, USB FS, BOOTSEL, 2 × 18-pin headers | DRC passed |
+| 6 | [STM32F030F4P6 Module](STM32F030F4P6_Module/) | STM32F030F4P6 (Cortex-M0) | 29.87 × 28.6 mm, 2 layers | `VIN` → AMS1117 3.3 V | SWD, UART, BOOT0 jumper, 2 × 10-pin headers | DRC passed |
+| 7 | [RobotDyn Black Pill (STM32F303CCT6)](RobotDyn_Black_Pill_STM32F303CCT6/) | STM32F303CCT6 (Cortex-M4F) | 53 × 18 mm, 2 layers | USB 5 V → MIC5207 3.3 V | USB FS, SWD, BOOT0/1, 2 × 20-pin headers | DRC passed |
+| 8 | [STM32F103ZET6 Minimal System](STM32F103ZET6_Minimal_System/) | STM32F103ZET6 (Cortex-M3, LQFP144) | 110 × 75 mm, 2 layers | USB-A 5 V (switched) → AMS1117 3.3 V | 20-pin JTAG, UART ISP, 2 × 36-pin headers | DRC passed |
+| 9 | [STM32F030F4P6 Minimum System](STM32F030F4P6_Minimum_System/) | STM32F030F4P6 (Cortex-M0) | 39.4 × 27.7 mm, 2 layers | USB 5 V → AMS1117 3.3 V | SWD, reset and user buttons, 2 × 12-pin headers | DRC passed |
+| 10 | [ESP32-CAM](ESP32_CAM/) | ESP-32S (Xtensa LX6, Wi-Fi/BT) | 27 × 40.5 mm, 2 layers | 5 V → AMS1117 3.3 V, XC6206 2.8 V/1.2 V | OV2640 DVP camera, SPI PSRAM, microSD, flash LED | DRC passed |
+| 11 | [Arduino Uno R3](Arduino_Uno_R3/) | ATmega328P + ATmega16U2 (8-bit AVR) | 68.58 × 53.34 mm, 2 layers | DC jack/USB with auto-selection → 5 V, 3.3 V | USB-serial bridge, auto-reset, 2 × ICSP, shield headers | DRC passed |
 
 ## Conventions
 

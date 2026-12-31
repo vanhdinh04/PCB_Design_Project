@@ -18,7 +18,7 @@ A 110 × 75 mm, 2-layer minimal system board for the STM32F103ZET6 (ARM Cortex-M
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from the USB-A connector, switched by K1 |
 | On-board rail | 3.3 V (AMS1117-3.3) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

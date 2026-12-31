@@ -18,7 +18,7 @@ A 2-layer recreation of the RobotDyn Black Pill board for the STM32F303CCT6 (ARM
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from micro-USB (via D2) or the header |
 | On-board rail | 3.3 V (MIC5207, 180 mA) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

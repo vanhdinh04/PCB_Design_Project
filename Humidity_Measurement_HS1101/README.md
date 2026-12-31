@@ -18,7 +18,7 @@ A relative-humidity measurement board built around the HS1101 capacitive humidit
 | Copper pour | GND on top and bottom layers |
 | Supply input | DC jack, ≥7 V (LM7805 needs ≈2 V headroom) |
 | On-board rail | 5 V (`VCC`, LM7805) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

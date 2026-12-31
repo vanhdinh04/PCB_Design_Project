@@ -18,7 +18,7 @@ A 2-layer camera board based on the AI-Thinker ESP32-CAM reference design (V1.6 
 | Copper pour | GND on top and bottom layers (antenna region kept free) |
 | Supply input | 5 V on header P1/P2 |
 | On-board rails | 3.3 V (AMS1117-3.3), 2.8 V and 1.2 V (XC6206) for the camera |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

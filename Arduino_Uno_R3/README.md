@@ -18,7 +18,7 @@ A 2-layer re-implementation of the Arduino Uno Rev3 board, based on the official
 | Copper pour | GND on top and bottom layers |
 | Supply input | DC jack 7–12 V recommended (as for the Uno Rev3) or USB 5 V |
 | On-board rails | 5 V (NCP1117ST50T3G, 1 A), 3.3 V (LP2985-33, 150 mA) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

@@ -18,7 +18,7 @@ A Blue Pill–style core board for the STM32F103C8T6 (ARM Cortex-M3, LQFP48). It
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from micro-USB or the header |
 | On-board rail | 3.3 V (RT9193-33, 300 mA) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

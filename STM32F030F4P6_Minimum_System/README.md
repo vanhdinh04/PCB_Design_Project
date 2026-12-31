@@ -18,7 +18,7 @@ A compact 2-layer minimum system board for the STM32F030F4P6 (ARM Cortex-M0, TSS
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from micro-USB (power only) or header J2 |
 | On-board rail | 3.3 V (AMS1117-3.3) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

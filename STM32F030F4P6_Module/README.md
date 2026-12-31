@@ -18,7 +18,7 @@ A 29.9 × 28.6 mm, 2-layer module for the STM32F030F4P6 (ARM Cortex-M0, TSSOP20)
 | Copper pour | GND on top and bottom layers |
 | Supply input | `VIN` header pin (≥4.5 V for the AMS1117-3.3) |
 | On-board rail | 3.3 V (AMS1117-3.3, SOT-223) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

@@ -18,7 +18,7 @@ A 49 × 49 mm, 2-layer core board for the STM32F103RBT6 (ARM Cortex-M3, LQFP64).
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from micro-USB or the power headers |
 | On-board rail | 3.3 V (AMS1117-3.3) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

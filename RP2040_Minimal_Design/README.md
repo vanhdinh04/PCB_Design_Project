@@ -18,7 +18,7 @@ A 50 × 50 mm, 2-layer RP2040 board based on the Raspberry Pi *RP2040 Minimal De
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from micro-USB (`VBUS`) |
 | On-board rails | 3.3 V (NCP1117ST33T3G, 1 A); 1.1 V core from the RP2040 internal regulator |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 

@@ -18,7 +18,7 @@ An ESP32 DevKit board with a USB-to-UART bridge, regulated 3.3 V supply, automat
 | Copper pour | GND on top and bottom layers |
 | Supply input | 5 V from micro-USB (via SS14) or the `VIN` header pin |
 | On-board rail | 3.3 V (AMS1117-3.3, up to 800 mA–1 A class) |
-| Status | DRC passed (0 violations); not yet fabricated or bench-tested |
+| Status | DRC passed (0 violations) |
 
 Board data were extracted directly from `PCB1.PcbDoc`; rule values come from the saved DRC report.
 
